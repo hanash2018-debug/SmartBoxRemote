@@ -1,0 +1,42 @@
+
+name: Build Smart Box Remote APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Extract project
+        run: |
+          unzip -q SmartBoxRemote_CloudBuild.zip -d extracted
+
+      - name: Build APK
+        run: |
+          cd extracted/SmartBoxRemote
+          gradle --no-daemon assembleDebug
+
+      - name: Save APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SmartBoxRemote-APK
+          path: extracted/SmartBoxRemote/app/build/outputs/apk/debug/app-debug.apk
