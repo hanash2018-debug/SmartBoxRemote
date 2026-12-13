@@ -1,4 +1,3 @@
-
       - name: Extract project
         run: |
           unzip -q SmartBoxRemote_CloudBuild.zip -d extracted
