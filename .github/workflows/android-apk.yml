@@ -7,10 +7,9 @@
         run: |
           cat > /tmp/force-java17.gradle <<'EOF'
           allprojects {
-            plugins.withId("com.android.application") {
-              def androidExt = extensions.getByName("android")
-              androidExt.compileOptions.sourceCompatibility = JavaVersion.VERSION_17
-              androidExt.compileOptions.targetCompatibility = JavaVersion.VERSION_17
+            tasks.withType(JavaCompile).configureEach {
+              sourceCompatibility = '17'
+              targetCompatibility = '17'
             }
           }
           EOF
